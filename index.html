@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repository Learning - oh-my-codex Docs</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container nav" aria-label="Primary">
+        <a class="brand" href="./index.html">oh-my-codex learning</a>
+        <a href="./index.html">Home</a>
+        <a href="./getting-started.html">Getting Started</a>
+        <a class="active" href="./learning.html">Learning</a>
+        <a href="./agents.html">Agents</a>
+        <a href="./skills.html">Skills</a>
+        <a href="./integrations.html">Integrations</a>
+      </nav>
+    </header>
+
+    <main class="container learning-page">
+      <section class="learning-hero" aria-labelledby="learning-title">
+        <div class="learning-hero-copy">
+          <span class="badge">Repository learning browser</span>
+          <h1 id="learning-title">Study the OMX codebase by subsystem</h1>
+          <p>
+            Use this page as a source-grounded map of the repository. Start with
+            the architecture, follow one runtime path, then move through CLI,
+            prompts, state, team runtime, hooks, native sidecars, and verification.
+          </p>
+          <div class="learning-actions" aria-label="Primary learning links">
+            <a class="button-link" href="#tracks">Browse tracks</a>
+            <a class="button-link secondary" href="#runtime-flow">Trace a runtime path</a>
+            <a class="button-link secondary" href="./repo-architecture-analysis.md">Open architecture notes</a>
+          </div>
+        </div>
+        <figure class="learning-hero-media">
+          <img src="./shared/omx-character-spark-initiative.jpg" alt="OMX character illustration" />
+          <figcaption>OMX layers prompt guidance, CLI runtime, local state, and native helpers around Codex CLI.</figcaption>
+        </figure>
+      </section>
+
+      <nav class="learning-jump" aria-label="Learning sections">
+        <a href="#tracks">Tracks</a>
+        <a href="#runtime-flow">Runtime flow</a>
+        <a href="#study-path">Study path</a>
+        <a href="#source-map">Source map</a>
+      </nav>
+
+      <section id="tracks" aria-labelledby="tracks-title">
+        <div class="section-heading">
+          <span class="badge">Learning tracks</span>
+          <h2 id="tracks-title">Choose the subsystem you want to understand</h2>
+          <p class="muted">
+            Each track starts with the problem it solves, then points to the files
+            that implement or document the mechanism.
+          </p>
+        </div>
+
+        <div class="learning-track-grid">
+          <article class="learning-track-card">
+            <h3>Overview</h3>
+            <p>
+              OMX is a workflow layer around Codex CLI: Markdown guidance tells
+              the model how to behave, while TypeScript and Rust implement local
+              commands, state, hooks, and helper runtimes.
+            </p>
+            <ul class="source-links">
+              <li><a href="./repo-architecture-analysis.md">Architecture analysis</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/README.md">README.md</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/package.json">package.json</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>CLI / runtime</h3>
+            <p>
+              The `omx` binary is a Node entrypoint and dispatcher. It routes
+              setup, launch, team, explore, sparkshell, hooks, HUD, and session
+              commands into focused modules instead of one monolithic runtime.
+            </p>
+            <ul class="source-links">
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/cli/omx.ts">src/cli/omx.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/cli/index.ts">src/cli/index.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/index.ts">src/index.ts</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>Prompts and skills</h3>
+            <p>
+              Role prompts and workflow skills are the agent-facing contract.
+              Setup copies them into Codex scope, and native agent configs add
+              role metadata, model routing, and posture overlays.
+            </p>
+            <ul class="source-links">
+              <li><a href="./agents.html">Agent catalog</a></li>
+              <li><a href="./skills.html">Skills reference</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/prompts">prompts/</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/skills">skills/</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/agents/native-config.ts">src/agents/native-config.ts</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>State and MCP</h3>
+            <p>
+              `.omx/` stores mode, session, team, log, and plan state. MCP
+              servers expose that local state to Codex tools without owning the
+              business logic themselves.
+            </p>
+            <ul class="source-links">
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/mcp/state-paths.ts">src/mcp/state-paths.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/modes/base.ts">src/modes/base.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/mcp/state-server.ts">src/mcp/state-server.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/mcp/bootstrap.ts">src/mcp/bootstrap.ts</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>Team runtime</h3>
+            <p>
+              Team mode is the durable multi-worker path. It creates tasks,
+              worker inboxes, optional worktrees, tmux or prompt-mode workers,
+              mailbox dispatch, monitoring, resume, and shutdown surfaces.
+            </p>
+            <ul class="source-links">
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/cli/team.ts">src/cli/team.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/team/runtime.ts">src/team/runtime.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/src/team/state">src/team/state/</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/team/worker-bootstrap.ts">src/team/worker-bootstrap.ts</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>Hooks and notifications</h3>
+            <p>
+              Codex notify payloads drive logs, active-mode iteration updates,
+              team worker heartbeat, dispatch draining, tmux nudges, plugin
+              events, and external notification gateways.
+            </p>
+            <ul class="source-links">
+              <li><a href="./hooks-extension.md">Hooks extension guide</a></li>
+              <li><a href="./openclaw-integration.md">OpenClaw integration</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/scripts/notify-hook.ts">src/scripts/notify-hook.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/src/hooks/extensibility">src/hooks/extensibility/</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>Native sidecars</h3>
+            <p>
+              Rust helpers keep narrow native concerns out of the TypeScript
+              runtime: read-only repository exploration, bounded command/tmux
+              output, compact runtime state, and mux contracts.
+            </p>
+            <ul class="source-links">
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/runtime/bridge.ts">src/runtime/bridge.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/crates/omx-explore/src/main.rs">crates/omx-explore</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/crates/omx-sparkshell/src/main.rs">crates/omx-sparkshell</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/crates/omx-runtime-core/src/engine.rs">omx-runtime-core engine</a></li>
+            </ul>
+          </article>
+
+          <article class="learning-track-card">
+            <h3>Verification</h3>
+            <p>
+              Verification spans TypeScript builds, Node tests, Rust tests,
+              generated docs checks, native release asset checks, and targeted
+              runtime validators.
+            </p>
+            <ul class="source-links">
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/verification/verifier.ts">src/verification/verifier.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/src/verification/__tests__">verification tests</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/scripts/verify-native-release-assets.ts">verify-native-release-assets.ts</a></li>
+              <li><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/package.json">npm scripts</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="runtime-flow" aria-labelledby="runtime-flow-title">
+        <div class="section-heading">
+          <span class="badge">Concrete path</span>
+          <h2 id="runtime-flow-title">Trace <code>omx team 3:executor "fix failing tests"</code></h2>
+          <p class="muted">
+            This path is the fastest way to see how command dispatch, state,
+            prompts, workers, hooks, and optional native runtime support fit together.
+          </p>
+        </div>
+
+        <ol class="flow-list">
+          <li>
+            <strong>Binary entry</strong>
+            <span><code>package.json</code> maps <code>omx</code> to compiled CLI output, and <code>src/cli/omx.ts</code> loads <code>dist/cli/index.js</code>.</span>
+          </li>
+          <li>
+            <strong>Command dispatch</strong>
+            <span><code>src/cli/index.ts</code> resolves the command as <code>team</code> and calls <code>teamCommand(...)</code>.</span>
+          </li>
+          <li>
+            <strong>Team parsing</strong>
+            <span><code>src/cli/team.ts</code> parses <code>3:executor</code>, task text, status/resume/shutdown/API subcommands, and routes startup into <code>startTeam()</code>.</span>
+          </li>
+          <li>
+            <strong>State and workers</strong>
+            <span><code>src/team/runtime.ts</code> initializes team state, writes task files, composes worker instructions, and provisions tmux or prompt-mode workers.</span>
+          </li>
+          <li>
+            <strong>Prompt assets</strong>
+            <span>Worker guidance is assembled from <code>AGENTS.md</code>, role prompts, team overlays, and worker inbox files.</span>
+          </li>
+          <li>
+            <strong>Runtime events</strong>
+            <span><code>src/scripts/notify-hook.ts</code> receives Codex turn payloads, updates mode/team state, logs activity, and drains queued dispatch work.</span>
+          </li>
+          <li>
+            <strong>Native bridge</strong>
+            <span>When enabled, <code>src/runtime/bridge.ts</code> dual-writes dispatch/mailbox events through <code>crates/omx-runtime-core</code> compatibility state.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="study-path" aria-labelledby="study-path-title">
+        <div class="section-heading">
+          <span class="badge">Resumable path</span>
+          <h2 id="study-path-title">Study sequence</h2>
+          <p class="muted">Work through these steps in order when learning the repo from scratch.</p>
+        </div>
+
+        <div class="study-steps">
+          <article>
+            <span class="step-number">01</span>
+            <h3>User model</h3>
+            <p>Read <code>README.md</code>, <code>package.json</code>, and the architecture notes to understand what OMX promises.</p>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <h3>CLI dispatch</h3>
+            <p>Follow <code>src/cli/omx.ts</code> into <code>src/cli/index.ts</code>, then inspect one command module.</p>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <h3>Guidance installation</h3>
+            <p>Read <code>src/cli/setup.ts</code>, <code>src/config/generator.ts</code>, <code>templates/AGENTS.md</code>, prompts, and skills.</p>
+          </article>
+          <article>
+            <span class="step-number">04</span>
+            <h3>State and MCP</h3>
+            <p>Study <code>src/mcp/state-paths.ts</code>, <code>src/modes/base.ts</code>, <code>src/mcp/state-server.ts</code>, and MCP bootstrap.</p>
+          </article>
+          <article>
+            <span class="step-number">05</span>
+            <h3>Team runtime</h3>
+            <p>Trace <code>src/cli/team.ts</code> into <code>src/team/runtime.ts</code>, then inspect worker bootstrap and state operations.</p>
+          </article>
+          <article>
+            <span class="step-number">06</span>
+            <h3>Hooks and native helpers</h3>
+            <p>Connect <code>notify-hook.ts</code> with Rust sidecars and verification scripts to see the operational loop.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="source-map" aria-labelledby="source-map-title">
+        <div class="section-heading">
+          <span class="badge">Source map</span>
+          <h2 id="source-map-title">Fast lookup table</h2>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Question</th><th>Start here</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>How does `omx` decide what command to run?</td>
+              <td><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/cli/index.ts">src/cli/index.ts</a></td>
+            </tr>
+            <tr>
+              <td>How are prompts, skills, and MCP servers installed?</td>
+              <td><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/cli/setup.ts">src/cli/setup.ts</a> and <a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/config/generator.ts">src/config/generator.ts</a></td>
+            </tr>
+            <tr>
+              <td>Where is mode state stored?</td>
+              <td><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/mcp/state-paths.ts">src/mcp/state-paths.ts</a> and <a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/modes/base.ts">src/modes/base.ts</a></td>
+            </tr>
+            <tr>
+              <td>What makes team mode durable?</td>
+              <td><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/team/runtime.ts">src/team/runtime.ts</a>, <a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/src/team/state">src/team/state/</a>, and <a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/team/tmux-session.ts">src/team/tmux-session.ts</a></td>
+            </tr>
+            <tr>
+              <td>How do turn notifications affect runtime state?</td>
+              <td><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/scripts/notify-hook.ts">src/scripts/notify-hook.ts</a></td>
+            </tr>
+            <tr>
+              <td>Where are Rust sidecars connected to TypeScript?</td>
+              <td><a href="https://github.com/Yeachan-Heo/oh-my-codex/blob/main/src/runtime/bridge.ts">src/runtime/bridge.ts</a> and <a href="https://github.com/Yeachan-Heo/oh-my-codex/tree/main/crates">crates/</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <span class="muted">GitHub: <a href="https://github.com/Yeachan-Heo/oh-my-codex">Yeachan-Heo/oh-my-codex</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
